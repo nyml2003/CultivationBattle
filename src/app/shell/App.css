@@ -1,0 +1,545 @@
+:root {
+  font-family:
+    "Noto Serif SC",
+    "Source Han Serif SC",
+    "Songti SC",
+    "STZhongsong",
+    serif;
+  color-scheme: dark;
+  --bg: #091015;
+  --bg-soft: #121d23;
+  --panel: rgba(13, 23, 28, 0.9);
+  --panel-soft: rgba(18, 32, 39, 0.92);
+  --panel-border: rgba(228, 204, 154, 0.18);
+  --text-main: #f3eddc;
+  --text-soft: #c8bea6;
+  --text-faint: #90856d;
+  --gold: #d9b97b;
+  --jade: #6bb39e;
+  --ember: #c16b50;
+  --line: rgba(228, 204, 154, 0.1);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --safe-top: max(14px, env(safe-area-inset-top));
+  --safe-right: max(14px, env(safe-area-inset-right));
+  --safe-bottom: max(14px, env(safe-area-inset-bottom));
+  --safe-left: max(14px, env(safe-area-inset-left));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(217, 185, 123, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(107, 179, 158, 0.18), transparent 26%),
+    linear-gradient(180deg, #0c1419 0%, #081015 100%);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(217, 185, 123, 0.8);
+  outline-offset: 2px;
+}
+
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  padding:
+    var(--safe-top)
+    var(--safe-right)
+    var(--safe-bottom)
+    var(--safe-left);
+  overflow: hidden;
+}
+
+.app-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(56px);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.app-orb--gold {
+  top: -4rem;
+  left: -2rem;
+  width: 12rem;
+  height: 12rem;
+  background: rgba(217, 185, 123, 0.26);
+}
+
+.app-orb--jade {
+  right: -3rem;
+  bottom: 18%;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(107, 179, 158, 0.18);
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.screen--home,
+.screen--help,
+.screen--summary {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.screen--spectate {
+  grid-template-rows: auto auto minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+.hero-card,
+.panel-card,
+.participant-panel {
+  border-radius: 1.5rem;
+  border: 1px solid var(--panel-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.hero-card,
+.panel-card {
+  padding: 1rem;
+}
+
+.hero-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.hero-card--muted {
+  background: var(--panel-soft);
+}
+
+.screen-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(107, 179, 158, 0.12);
+  color: var(--jade);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.hero-card__subtitle,
+.panel-card__subtitle,
+.battle-hero p,
+.participant-panel__header p,
+.leaderboard-row p,
+.control-bar p,
+.technique-card p,
+.help-item p {
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.hero-card__list {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.actions--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.action-button {
+  min-height: 3rem;
+  padding: 0.78rem 1rem;
+  border-radius: 1rem;
+  border: 0;
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    opacity 140ms ease;
+}
+
+.action-button:active {
+  transform: scale(0.99);
+}
+
+.action-button--primary {
+  background: linear-gradient(180deg, #d4b06f 0%, #bc9150 100%);
+  color: #1d1407;
+  font-weight: 700;
+}
+
+.action-button--secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.action-button--ghost {
+  background: rgba(107, 179, 158, 0.08);
+  color: var(--jade);
+}
+
+.battle-hero,
+.control-bar,
+.panel-card__header,
+.participant-panel__header,
+.bar__label-row,
+.leaderboard-row,
+.leaderboard-row__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.battle-hero,
+.control-bar,
+.summary-meta,
+.participant-panel__meta,
+.participant-panel__stats,
+.library-grid,
+.help-grid,
+.technique-grid,
+.spectate-grid,
+.battle-stage {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.battle-hero__meta,
+.summary-meta,
+.participant-panel__meta,
+.participant-panel__stats,
+.library-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.control-bar {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 0.85rem 1rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--panel-border);
+  background: rgba(14, 23, 29, 0.88);
+}
+
+.page-chip,
+.speed-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.speed-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.speed-chip {
+  border: 0;
+  cursor: pointer;
+}
+
+.speed-chip--active {
+  background: linear-gradient(180deg, rgba(107, 179, 158, 0.92), rgba(67, 141, 123, 0.92));
+  color: #061410;
+  font-weight: 700;
+}
+
+.participant-panel {
+  min-height: 0;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  background: var(--panel-soft);
+}
+
+.participant-panel__header {
+  align-items: flex-start;
+}
+
+.participant-panel__bars {
+  min-width: min(48%, 12rem);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bar {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.bar__label-row {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.bar__track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.bar__fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.bar__fill--hp {
+  background: linear-gradient(90deg, #d0624e 0%, #f29a6d 100%);
+}
+
+.bar__fill--action {
+  background: linear-gradient(90deg, #4e8fc9 0%, #6bb39e 100%);
+}
+
+.stat-pill {
+  min-width: 0;
+  padding: 0.75rem 0.8rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  gap: 0.18rem;
+}
+
+.stat-pill__label {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-pill__value {
+  font-size: 0.94rem;
+}
+
+.technique-grid,
+.help-grid,
+.spectate-grid {
+  min-height: 0;
+}
+
+.technique-grid,
+.help-grid,
+.spectate-grid,
+.battle-stage {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.technique-card,
+.help-item,
+.result-badge,
+.leaderboard-row {
+  padding: 0.9rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.technique-card {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.technique-card__header,
+.result-badge,
+.leaderboard-row {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.technique-card__header span,
+.result-badge__loser,
+.result-badge__exp {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+.help-footer {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.log-list,
+.result-list,
+.leaderboard {
+  min-height: 0;
+  display: grid;
+  gap: 0.55rem;
+  overflow: auto;
+}
+
+.log-item {
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  line-height: 1.45;
+  font-size: 0.82rem;
+}
+
+.log-item--crit {
+  border-color: rgba(217, 185, 123, 0.35);
+  background: rgba(217, 185, 123, 0.08);
+}
+
+.log-item--heal {
+  border-color: rgba(107, 179, 158, 0.35);
+  background: rgba(107, 179, 158, 0.08);
+}
+
+.log-item--reward {
+  border-color: rgba(193, 107, 80, 0.35);
+  background: rgba(193, 107, 80, 0.08);
+}
+
+.empty-copy {
+  color: var(--text-faint);
+}
+
+.result-badge__winner {
+  color: var(--gold);
+}
+
+.leaderboard-row__meta {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 0.6rem);
+  transform: translateX(-50%);
+  z-index: 4;
+  width: min(92vw, 24rem);
+  padding: 0.82rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(217, 185, 123, 0.3);
+  background: rgba(20, 31, 36, 0.96);
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .battle-stage,
+  .spectate-grid,
+  .technique-grid,
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-hero,
+  .control-bar {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .battle-hero,
+  .panel-card__header,
+  .participant-panel__header {
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .screen {
+    gap: 0.75rem;
+  }
+
+  .hero-card,
+  .panel-card,
+  .participant-panel {
+    padding: 0.9rem;
+  }
+
+  .actions--compact,
+  .battle-hero__meta,
+  .summary-meta,
+  .participant-panel__meta,
+  .participant-panel__stats,
+  .library-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .participant-panel__header {
+    display: grid;
+  }
+
+  .participant-panel__bars {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .actions--compact,
+  .summary-meta,
+  .participant-panel__meta,
+  .participant-panel__stats,
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+}
